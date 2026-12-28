@@ -38,10 +38,6 @@ export default {
   // Prefer .at() method for index access and String#charAt().
   "unicorn/prefer-at": ["off"],
 
-  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-ternary.md
-  // Prefer ternary expressions over simple if-else statements.
-  "unicorn/prefer-ternary": ["warn", "only-single-line"],
-
   // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-typeof-undefined.md
   // Disallow comparing undefined using typeof.
   "unicorn/no-typeof-undefined": ["off"],
@@ -143,5 +139,55 @@ export default {
   // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-dom-node-html-methods.md
   // Prefer `.getHTML()` and `.setHTML()` over `.innerHTML`.
   // Off: fires on plain `.innerHTML` reads, and `.setHTML()` (Sanitizer API) is not polyfillable.
-  "unicorn/prefer-dom-node-html-methods": ["off"]
+  "unicorn/prefer-dom-node-html-methods": ["off"],
+
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-ternary.md
+  // Prefer ternary expressions over simple `if` statements.
+  // Off: also rewrites guard clauses (`if (x) return a; return b;`), the shape `prefer-early-return` asks for.
+  "unicorn/prefer-ternary": ["off"],
+
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-early-return.md
+  // Prefer early returns over wrapping the rest of a function in an `if`.
+  // A short `if` at the end of a function reads better than an inverted guard, so only longer ones count.
+  "unicorn/prefer-early-return": ["error", { maximumStatements: 3 }],
+
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-continue.md
+  // Prefer early `continue` over wrapping the rest of a loop body in an `if`.
+  // Same limit as `prefer-early-return`.
+  "unicorn/prefer-continue": ["error", { maximumStatements: 3 }],
+
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-smaller-scope.md
+  // Move declarations to the smallest scope that uses them.
+  // Types stay at the top of the module, next to the schema they are inferred from.
+  "unicorn/prefer-smaller-scope": ["error", { checkTypeAliases: false }],
+
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-asterisk-prefix-in-documentation-comments.md
+  // Disallow the leading `*` on JSDoc lines.
+  // Off: every editor and formatter writes JSDoc with it.
+  "unicorn/no-asterisk-prefix-in-documentation-comments": ["off"],
+
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/require-spread-parentheses.md
+  // Require parentheses around a spread expression such as `...(a && b)`.
+  // Off: taste only, precedence is never ambiguous after `...`.
+  "unicorn/require-spread-parentheses": ["off"],
+
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-string-coercion.md
+  // Prefer `String(x)` over `x.toString()`.
+  // Off: on a typed value both are the same, and `String()` hides a null that `.toString()` would throw on.
+  "unicorn/prefer-string-coercion": ["off"],
+
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-unnecessary-parameters.md
+  // Disallow parameters that get the same value at every call.
+  // Off: only sees calls in the same file, and a named parameter often documents the value.
+  "unicorn/no-unnecessary-parameters": ["off"],
+
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-options-parameter.md
+  // Prefer an options object over several optional parameters.
+  // Off: an API design choice, not a mistake.
+  "unicorn/prefer-options-parameter": ["off"],
+
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-magic-escape-sequences.md
+  // Require a named constant for escape sequences.
+  // Off: a comment next to a single use does the same.
+  "unicorn/no-magic-escape-sequences": ["off"]
 } as const satisfies Linter.RulesRecord;

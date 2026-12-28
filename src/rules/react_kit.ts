@@ -76,11 +76,8 @@ function jsxFragments(options: JsxsFragmentsOptions = {}): RuleFunction {
         }
 
         // ─── Handle <React.Fragment> (JSXMemberExpression) ─
-        if (name.type !== TSESTree.AST_NODE_TYPES.JSXMemberExpression) {
-          return;
-        }
-
-        if (name.object.type !== TSESTree.AST_NODE_TYPES.JSXIdentifier
+        if (name.type !== TSESTree.AST_NODE_TYPES.JSXMemberExpression
+          || name.object.type !== TSESTree.AST_NODE_TYPES.JSXIdentifier
           || name.object.name !== "React"
           || name.property.name !== "Fragment") {
           return;
@@ -123,11 +120,8 @@ function jsxNoDuplicateProps(options: JsxNoDuplicatePropsOptions = {}): RuleFunc
 
       // ─── Check each attribute ──────────────────────
       for (const attr of node.attributes) {
-        if (attr.type !== TSESTree.AST_NODE_TYPES.JSXAttribute) {
-          continue;
-        }
-
-        if (attr.name.type !== TSESTree.AST_NODE_TYPES.JSXIdentifier) {
+        if (attr.type !== TSESTree.AST_NODE_TYPES.JSXAttribute
+          || attr.name.type !== TSESTree.AST_NODE_TYPES.JSXIdentifier) {
           continue;
         }
 
@@ -147,6 +141,7 @@ function jsxNoDuplicateProps(options: JsxNoDuplicatePropsOptions = {}): RuleFunc
   });
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-annotations -- declaration emit needs it (TS2883)
 const reactKitConfig: Linter.Config = eslintReactKit()
   .use(jsxBooleanValue)
   .use(jsxFragments, { mode: "element" })

@@ -1,18 +1,6 @@
 import type { Linter } from "eslint";
 
 export default {
-  // https://eslint.style/rules/default/array-bracket-newline
-  // Enforce linebreaks after opening and before closing array brackets
-  "@stylistic/array-bracket-newline": ["warn"],
-
-  // https://eslint.style/rules/default/array-bracket-spacing
-  // Enforce consistent spacing inside array brackets
-  "@stylistic/array-bracket-spacing": ["warn"],
-
-  // https://eslint.style/rules/default/array-element-newline
-  // Enforce line breaks after each array element
-  "@stylistic/array-element-newline": ["warn", "consistent"],
-
   // https://eslint.style/rules/default/arrow-parens
   // Require parentheses around arrow function arguments
   "@stylistic/arrow-parens": ["warn", "always"],
@@ -60,14 +48,6 @@ export default {
   // https://eslint.style/rules/default/function-call-spacing
   // Require or disallow spacing between function identifiers and their invocations. Alias of `function-call-spacing`.
   "@stylistic/function-call-spacing": ["warn"],
-
-  // https://eslint.style/rules/default/function-call-argument-newline
-  // Enforce line breaks between arguments of a function call
-  "@stylistic/function-call-argument-newline": ["warn", "consistent"],
-
-  // https://eslint.style/rules/default/function-paren-newline
-  // Enforce consistent line breaks inside function parentheses
-  "@stylistic/function-paren-newline": ["warn", "consistent"],
 
   // https://eslint.style/rules/default/generator-star-spacing
   // Enforce consistent spacing around `*` operators in generator functions
@@ -125,10 +105,6 @@ export default {
   // Enforce props indentation in JSX
   "@stylistic/jsx-indent-props": ["warn", 2],
 
-  // https://eslint.style/rules/default/jsx-max-props-per-line
-  // Enforce maximum of props on a single line in JSX
-  "@stylistic/jsx/jsx-max-props-per-line": ["off"],
-
   // https://eslint.style/rules/default/jsx-newline
   // Require or prevent a new line after jsx elements and expressions.
   "@stylistic/jsx-newline": ["off"],
@@ -149,22 +125,17 @@ export default {
   // Disallow extra closing tags for components without children
   "@stylistic/jsx-self-closing-comp": ["warn"],
 
-  // https://eslint.style/rules/default/jsx-sort-props
-  // Enforce props alphabetical sorting
-  "@stylistic/jsx-sort-props": [
+  // https://perfectionist.dev/rules/sort-jsx-props
+  // Enforce props order: shorthand first, then the rest, multiline ones after it, and callbacks last. Not alphabetical.
+  "perfectionist/sort-jsx-props": [
     "warn",
     {
-      callbacksLast: true,
-      shorthandFirst: true,
-
-      // shorthandLast: false,
-      multiline: "last",
-
-      // ignoreCase: false,
-      noSortAlphabetically: true
-
-      // reservedFirst: true
-      // locale: "auto"
+      type: "unsorted",
+      groups: ["shorthand-prop", "unknown", "multiline-prop", "callback", "multiline-callback"],
+      customGroups: [
+        { groupName: "multiline-callback", elementNamePattern: "^on[A-Z]", modifiers: ["multiline"] },
+        { groupName: "callback", elementNamePattern: "^on[A-Z]" }
+      ]
     }
   ],
 
@@ -346,27 +317,9 @@ export default {
   // Enforce the location of single-line statements
   "@stylistic/nonblock-statement-body-position": ["warn"],
 
-  // https://eslint.style/rules/default/object-curly-newline
-  // Enforce consistent line breaks after opening and before closing braces
-  "@stylistic/object-curly-newline": [
-    "warn",
-    {
-      consistent: true
-    }
-  ],
-
-  // https://eslint.style/rules/default/object-curly-spacing
-  // Enforce consistent spacing inside braces
-  "@stylistic/object-curly-spacing": ["warn"],
-
-  // https://eslint.style/rules/default/object-property-newline
-  // Enforce placing object properties on separate lines
-  "@stylistic/object-property-newline": [
-    "warn",
-    {
-      allowAllPropertiesOnSameLine: true
-    }
-  ],
+  // https://eslint.style/rules/list-style
+  // Enforce consistent spacing and line breaks inside brackets, parentheses and braces: `[a]`, `(a)`, `{ a }`
+  "@stylistic/list-style": ["warn", { overrides: { "{}": { singleLine: { spacing: "always" } } } }],
 
   // https://eslint.style/rules/default/one-var-declaration-per-line
   // Require or disallow newlines around variable declarations
