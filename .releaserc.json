@@ -7,7 +7,8 @@
       {
         "preset": "conventionalcommits",
         "releaseRules": [
-          { "type": "update", "release": "patch" }
+          { "type": "update", "release": "patch" },
+          { "breaking": true, "release": "major" }
         ]
       }
     ],
@@ -17,19 +18,19 @@
         "preset": "conventionalcommits",
         "presetConfig": {
           "types": [
-            { "type": "feat", "section": "🚀 Features", "hidden": false },
-            { "type": "feature", "section": "🚀 Features", "hidden": false },
-            { "type": "fix", "section": "🐛 Bug Fixes", "hidden": false },
-            { "type": "perf", "section": "⚡ Performance", "hidden": false },
-            { "type": "revert", "section": "⏪ Reverts", "hidden": false },
-            { "type": "docs", "section": "📝 Documentation", "hidden": false },
-            { "type": "update", "section": "⬆️ Dependency Updates", "hidden": false },
-            { "type": "style", "section": "🎨 Code Style", "hidden": true },
-            { "type": "chore", "section": "🔧 Chores", "hidden": true },
-            { "type": "refactor", "section": "♻️ Refactoring", "hidden": true },
-            { "type": "test", "section": "🧪 Tests", "hidden": true },
-            { "type": "build", "section": "📦 Build System", "hidden": true },
-            { "type": "ci", "section": "🔁 CI/CD", "hidden": true }
+            { "type": "feat", "section": "🚀 Features" },
+            { "type": "feature", "section": "🚀 Features" },
+            { "type": "fix", "section": "🐛 Bug Fixes" },
+            { "type": "perf", "section": "⚡ Performance" },
+            { "type": "revert", "section": "⏪ Reverts" },
+            { "type": "docs", "section": "📝 Documentation" },
+            { "type": "update", "section": "⬆️ Dependency Updates" },
+            { "type": "style", "section": "🎨 Code Style", "effect": "hidden" },
+            { "type": "chore", "section": "🔧 Chores", "effect": "hidden" },
+            { "type": "refactor", "section": "♻️ Refactoring", "effect": "hidden" },
+            { "type": "test", "section": "🧪 Tests", "effect": "hidden" },
+            { "type": "build", "section": "📦 Build System", "effect": "hidden" },
+            { "type": "ci", "section": "🔁 CI/CD", "effect": "hidden" }
           ]
         }
       }

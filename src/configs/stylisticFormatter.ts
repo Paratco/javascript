@@ -1,3 +1,4 @@
+import perfectionist from "eslint-plugin-perfectionist";
 import stylistic from "@stylistic/eslint-plugin";
 import type { Linter } from "eslint";
 import stylisticRules from "../rules/stylistic";
@@ -20,6 +21,7 @@ export default [
   // Stylistic Rules
   {
     files: ALL_FILES,
+    plugins: { perfectionist },
     languageOptions: {
       parserOptions: {
         ecmaFeatures: {
