@@ -1,3 +1,24 @@
+## [6.0.0](https://github.com/Paratco/javascript/compare/5.0.1...6.0.0) (2026-12-28)
+
+### ⚠ BREAKING CHANGES
+
+* formatting changes. When the first item of a list is on the
+  bracket's line, all items must be; otherwise each item gets its own line. New
+  rules from typescript-eslint, unicorn and import-x also report code that passed
+  before. Run `eslint --fix` first.
+
+### 🐛 Bug Fixes
+
+* allow Bun 1.5 ([0a35c92](https://github.com/Paratco/javascript/commit/0a35c9245b57faf6f45ffecb095fa0df676f1dbd))
+
+### ⚡ Performance
+
+* skip node_modules in no-cycle and drop import rules TypeScript covers ([5cdb635](https://github.com/Paratco/javascript/commit/5cdb6354caa258593003467876ee369cf37ab4f9))
+
+### ⬆️ Dependency Updates
+
+* bump all lint plugins and move to [@stylistic](https://github.com/stylistic) 6 ([8a7cef2](https://github.com/Paratco/javascript/commit/8a7cef229c939885277f11645ee2b044b66f94df))
+
 ## [5.0.1](https://github.com/Paratco/javascript/compare/5.0.0...5.0.1) (2026-09-26)
 
 ### 🐛 Bug Fixes
