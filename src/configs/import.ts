@@ -6,7 +6,7 @@ import unusedImports from "eslint-plugin-unused-imports";
 import type { Linter } from "eslint";
 import type { TypeScriptResolverOptions } from "eslint-import-resolver-typescript";
 import importXRules from "../rules/import";
-import { ALL_FILES } from "../globs";
+import { ALL_FILES, TS_FILES } from "../globs";
 import type { TypescriptOptions } from "../types";
 
 export default function importConfig(typescript?: TypescriptOptions): Linter.Config[] {
@@ -34,6 +34,18 @@ export default function importConfig(typescript?: TypescriptOptions): Linter.Con
 
         // unused-imports
         "unused-imports/no-unused-imports": ["error"]
+      }
+    },
+
+    // TypeScript reports these itself, and @typescript-eslint/no-deprecated covers the last one
+    {
+      files: TS_FILES,
+      rules: {
+        "import-x/default": ["off"],
+        "import-x/named": ["off"],
+        "import-x/namespace": ["off"],
+        "import-x/no-unresolved": ["off"],
+        "import-x/no-deprecated": ["off"]
       }
     }
   ] as Linter.Config[];

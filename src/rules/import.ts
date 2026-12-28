@@ -56,7 +56,8 @@ export default {
 
   // https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-cycle.md
   // Forbid a module from importing a module with a dependency path back to itself.
-  "import-x/no-cycle": ["error"],
+  // ignoreExternal: following imports into node_modules is slow, and a cycle there is not ours to fix.
+  "import-x/no-cycle": ["error", { ignoreExternal: true }],
 
   // https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-dynamic-require.md
   // Forbid require() calls with expressions.
